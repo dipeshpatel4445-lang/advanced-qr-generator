@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced QR Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Advanced QR Generator</h1>
+
+    <select id="type" onchange="updatePlaceholder()">
+        <option value="url">URL</option>
+        <option value="text">Text</option>
+        <option value="email">Email</option>
+        <option value="phone">Phone</option>
+        <option value="wifi">WiFi (SSID,Password)</option>
+    </select>
+
+    <input type="text" id="inputData" placeholder="Enter URL (e.g., https://google.com)">
+
+    <div class="input-group">
+        <label for="qrStyle">QR Body Design:</label>
+        <select id="qrStyle">
+            <option value="square">Classic Square</option>
+            <option value="circle">Dots / Circles</option>
+            <option value="rounded">Smooth Rounded</option>
+            <option value="gapped">Gapped Squares</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label for="eyeStyle">QR Corners (Eyes) Style:</label>
+        <select id="eyeStyle">
+            <option value="square">Square Corners</option>
+            <option value="circle">Circular / Round Eyes</option>
+            <option value="rounded">Smooth Outlined Corners</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label for="qrLogo">Add Center Logo (Optional):</label>
+        <input type="file" id="qrLogo" accept="image/*">
+    </div>
+
+    <div class="color-section">
+        <label>
+            <input type="checkbox" id="isGradient" onchange="toggleGradientColor()"> Enable Gradient Color (Multi-Color)
+        </label>
+    </div>
+
+    <div class="color-section">
+        <label for="qrColor">Primary Color:</label>
+        <input type="color" id="qrColor" value="#000000">
+    </div>
+
+    <div class="color-section" id="secondColorGroup" style="display: none;">
+        <label for="qrColor2">Secondary Color (Edge):</label>
+        <input type="color" id="qrColor2" value="#ff0000">
+    </div>
+
+    <button onclick="generateQR()">Generate Advanced QR</button>
+
+    <div class="preview">
+        <img id="qrImage" alt="QR Code Preview">
+        <br>
+        <a id="downloadBtn" download="smart-qr.png">Download QR</a>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+    // ગ્રેડિયન્ટ ચેકબોક્સ ક્લિક થાય ત્યારે બીજા કલર બોક્સને છુપાવવું કે બતાવવું
+    function toggleGradientColor() {
+        let isChecked = document.getElementById("isGradient").checked;
+        document.getElementById("secondColorGroup").style.display = isChecked ? "flex" : "none";
+    }
+</script>
+</body>
+</html>

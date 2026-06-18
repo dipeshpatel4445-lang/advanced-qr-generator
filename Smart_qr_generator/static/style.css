@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 28px;
+}
+
+select,
+input[type="text"],
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+select:focus,
+input[type="text"]:focus {
+    border-color: #007bff;
+}
+
+.input-group {
+    margin-top: 15px;
+}
+
+.input-group label,
+.color-section label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.color-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    background: #f8f9fa;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+input[type="color"] {
+    width: 60px;
+    height: 35px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    background: none;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* પ્રિવ્યુ અને ડાઉનલોડ બટન સ્ટાઇલ */
+.preview {
+    margin-top: 25px;
+    text-align: center;
+}
+
+#qrImage {
+    width: 100%;
+    max-width: 230px;
+    height: auto;
+    display: none;
+    margin: 0 auto 20px auto;
+    border: 1px solid #eee;
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+}
+
+#downloadBtn {
+    display: none;
+    background: #28a745;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+#downloadBtn:hover {
+    background: #218838;
+}
+
+/* Responsive UI: નાના મોબાઈલ માટે */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    button {
+        padding: 12px;
+    }
+}
